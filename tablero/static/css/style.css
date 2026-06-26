@@ -1,0 +1,106 @@
+body{
+    background:#ececec;
+    font-family:'Segoe UI',sans-serif;
+}
+
+.postit{
+
+    border-radius:8px;
+
+    box-shadow:0 8px 18px rgba(0,0,0,.25);
+
+    transition:.25s;
+
+}
+
+/* Nota principal */
+
+.principal{
+
+    max-width:700px;
+
+    margin:auto;
+
+    transform:none;
+
+}
+
+/* Notas registradas */
+
+.nota{
+
+    min-height:240px;
+
+    position:relative;
+
+    transform:rotate(-2deg);
+
+}
+
+/* Un efecto diferente en cada nota */
+
+.col-md-4:nth-child(even) .nota{
+
+    transform:rotate(2deg);
+
+}
+
+.col-md-4:nth-child(3n) .nota{
+
+    transform:rotate(-4deg);
+
+}
+
+.nota:hover{
+
+    transform:rotate(0deg) scale(1.05);
+
+    z-index:10;
+
+}
+
+.nota::before{
+
+    content:"";
+
+    width:60px;
+
+    height:18px;
+
+    background:rgba(255,255,255,.55);
+
+    position:absolute;
+
+    top:-8px;
+
+    left:50%;
+
+    transform:translateX(-50%) rotate(-6deg);
+
+    border-radius:3px;
+
+}
+
+.botones{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+    margin-top:15px;
+
+}
+
+.botones .btn{
+
+    width:100%;
+
+}
+
+textarea{
+
+    resize:none;
+
+}
