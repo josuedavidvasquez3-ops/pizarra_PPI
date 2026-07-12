@@ -1,7 +1,9 @@
 from django.shortcuts import render, redirect
+from django.contrib.auth.decorators import login_required
 from .models import Nota
 
 
+@login_required
 def inicio(request):
 
     if request.method == "POST":
@@ -21,17 +23,20 @@ def inicio(request):
     })
 
 
+@login_required
 def eliminar(request, id):
     nota = Nota.objects.get(id=id)
     nota.delete()
     return redirect('/')
 
+@login_required
 def finalizar(request, id):
     nota = Nota.objects.get(id=id)
     nota.finalizada = True
     nota.save()
     return redirect('/')
 
+@login_required
 def editar(request, id):
     
     nota = Nota.objects.get(id=id)
@@ -47,7 +52,8 @@ def editar(request, id):
     return render(request, "editar.html", {
         "nota": nota
     })
-    
+
+@login_required
 def finalizadas(request):
     
     notas = Nota.objects.filter(finalizada=True)
