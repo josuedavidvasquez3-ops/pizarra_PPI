@@ -1,27 +1,56 @@
-body{
-    background:#ececec;
+html, body {
+    background: #0b1320 !important;
+    color: #f5f7ff !important;
     font-family:'Segoe UI',sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    min-height: 100vh;
+}
+
+body {
+    background: linear-gradient(135deg, #070c1a 0%, #131b2f 50%, #090f1d 100%) !important;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+.dashboard-body {
+    background: linear-gradient(135deg, #070c1a 0%, #131b2f 50%, #090f1d 100%) !important;
+    color: #f5efe0;
+    min-height: 100vh;
+}
+
+.container,
+.container-fluid {
+    background: transparent !important;
+    color: #f5f7ff !important;
 }
 
 .postit{
 
-    border-radius:8px;
+    border-radius:16px;
 
-    box-shadow:0 8px 18px rgba(0,0,0,.25);
+    box-shadow:0 10px 24px rgba(0,0,0,.35);
 
     transition:.25s;
 
+}
+
+/* Texto de las notas: negro para mejorar lectura en fondo claro */
+.postit.nota,
+.postit.nota * {
+    color: #000 !important;
 }
 
 /* Nota principal */
 
 .principal{
 
-    max-width:700px;
+    max-width:520px;
 
     margin:auto;
 
     transform:none;
+    border: 1px solid rgba(255,255,255,.18);
 
 }
 
@@ -34,6 +63,10 @@ body{
     position:relative;
 
     transform:rotate(-2deg);
+
+    display:flex;
+
+    flex-direction:column;
 
 }
 
@@ -81,21 +114,47 @@ body{
 
 }
 
+.row.notas-grid {
+    --bs-gutter-x: 1.1rem;
+    --bs-gutter-y: 0.9rem;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.row.notas-grid > [class*="col-"] {
+    padding-left: 0.55rem;
+    padding-right: 0.55rem;
+    margin-bottom: 0 !important;
+}
+
+.row.notas-grid .postit,
+.row.notas-grid .finalizada-card {
+    margin-bottom: 0;
+}
+
 .botones{
 
     display:flex;
 
-    flex-direction:column;
+    flex-direction:row;
+
+    flex-wrap:wrap;
 
     gap:8px;
 
-    margin-top:15px;
+    margin-top:auto;
+
+    padding-top:15px;
 
 }
 
 .botones .btn{
 
-    width:100%;
+    width:auto;
+
+    flex:1 1 auto;
+
+    min-width:92px;
 
 }
 
@@ -104,3 +163,274 @@ textarea{
     resize:none;
 
 }
+
+.color-picker {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(70px, 1fr));
+    gap: 10px;
+}
+
+.color-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 6px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    background: rgba(255,255,255,.82);
+    cursor: pointer;
+    transition: transform .2s ease, border-color .2s ease;
+    color: #333;
+}
+
+.color-option:hover {
+    transform: translateY(-2px);
+}
+
+.color-option input {
+    appearance: none;
+    margin: 0;
+}
+
+.color-option span {
+    display: block;
+    width: 100%;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid rgba(0,0,0,.12);
+}
+
+.color-option.active {
+    border-color: #4a4a4a;
+    box-shadow: 0 0 0 2px rgba(74,74,74,.15);
+}
+
+.note-title {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    background: transparent !important;
+    border-radius: 0;
+    text-align: left;
+    border: none !important;
+    box-shadow: none !important;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.note-title h4,
+.note-title h5 {
+    margin: 0;
+    color: inherit !important;
+    text-shadow: none;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: normal;
+    text-transform: none;
+    font-family: 'Segoe UI', sans-serif;
+    padding: 0;
+}
+
+h1.text-center.mb-5,
+h1.text-center,
+h2.mb-4,
+.card-header h4.mb-0 {
+    margin: 0;
+    color: #c6b17c !important;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.35);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-shadow: 0 2px 8px rgba(0,0,0,.35);
+}
+
+.hero-subtitle {
+    font-size: 1.05rem;
+    color: #d7d2c7;
+}
+
+.nota-detail {
+    font-weight: 400;
+    font-size: 0.95rem;
+    color: inherit;
+    margin-bottom: 0.6rem;
+}
+
+.card-soft {
+    background: rgba(255,255,255,.94);
+    color: #222;
+    border: none;
+    border-radius: 16px;
+}
+
+.form-control, .form-select {
+    border-radius: 10px;
+    border: 1px solid #cfc8b9;
+}
+
+.btn-primary {
+    background: #b48d2d;
+    border-color: #b48d2d;
+    color: #fff8d7;
+    font-weight: 700;
+}
+
+.btn-primary:hover {
+    background: #946f11;
+    border-color: #946f11;
+    color: #fff8d7;
+}
+
+.btn-secondary {
+    color: #ffffff !important;
+}
+
+.postit.nota .btn-warning,
+.postit.nota .btn-success,
+.postit.nota .btn-danger,
+.postit.nota .btn-primary,
+.pastel-blue-form .btn-primary,
+.pastel-blue-form .btn-secondary {
+    color: #ffffff !important;
+}
+
+.nota-submit-btn {
+    width: auto;
+    min-width: 180px;
+    display: block;
+    margin: 0 auto;
+}
+
+.save-confirm-box {
+    margin-bottom: 12px;
+}
+
+.save-confirm-box .alert {
+    margin-bottom: 0;
+}
+
+.caqui-form {
+    background: #f6e79a !important;
+    border: 1px solid #d6b74b !important;
+    border-radius: 14px;
+    color: #4c3b0b;
+    padding: 18px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+    position: relative;
+    overflow: hidden;
+}
+
+.caqui-form::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.08) 0 48%, rgba(163, 130, 37, 0.55) 48% 52%, rgba(255,255,255,0.18) 52% 100%);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    opacity: 0.95;
+    filter: blur(0.2px);
+}
+
+.postit.principal.caqui-form {
+    background: #f6e79a !important;
+}
+
+.caqui-form h3,
+.caqui-form label,
+.caqui-form input,
+.caqui-form textarea,
+.caqui-form .btn {
+    color: #4c3b0b;
+}
+
+.caqui-field {
+    background: #fff8d7 !important;
+    border-color: #d8bc5f !important;
+    color: #41350a;
+    border-radius: 10px;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.caqui-field:focus {
+    box-shadow: 0 0 0 0.2rem rgba(215, 183, 75, 0.35) !important;
+    border-color: #b89023 !important;
+    background: #fffce8 !important;
+}
+
+.caqui-form textarea.caqui-field {
+    min-height: 92px;
+}
+
+.pastel-blue-form {
+    background: #d8ebff !important;
+    border: 1px solid #9fc3ea !important;
+    border-radius: 20px;
+    color: #1f3b5a;
+    box-shadow: 0 12px 24px rgba(0,0,0,.14);
+    overflow: hidden;
+}
+
+.pastel-blue-form .btn,
+.pastel-blue-form .form-control,
+.pastel-blue-form .input-group .form-control {
+    color: #1f3b5a;
+}
+
+.pastel-blue-form .btn-primary,
+.pastel-blue-form .btn-secondary {
+    font-weight: 400;
+}
+
+.pastel-blue-form .card-body {
+    background: #eaf5ff !important;
+    border-radius: 0;
+}
+
+.pastel-blue-form .card-header {
+    border-radius: 0;
+}
+
+.pastel-blue-field {
+    background: #eaf5ff !important;
+    border-color: #a8c9e7 !important;
+    color: #1a3954;
+}
+
+.pastel-blue-field:focus {
+    box-shadow: 0 0 0 0.25rem rgba(108, 159, 206, 0.35) !important;
+}
+
+.finalizada-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,.08);
+    border-radius: 8px;
+    box-shadow: 0 8px 16px rgba(0,0,0,.16);
+    transform: none;
+}
+
+.finalizada-card .card-body {
+    position: relative;
+    padding: 20px 18px 18px;
+}
+
+.delete-note-btn {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    line-height: 1;
+    z-index: 2;
+}
+

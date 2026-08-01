@@ -13,17 +13,19 @@
 
 </head>
 
-<body style="background:#e9ecef;">
+<body style="background:linear-gradient(135deg, #dfefff 0%, #b8d8ff 100%); min-height:100vh; display:flex; align-items:center; justify-content:center;">
 
+<!-- Autenticación: vista de inicio de sesión -->
 <div class="container">
 
-    <div class="row justify-content-center mt-5">
+    <div class="row justify-content-center">
 
+        <!-- Formulario de autenticación -->
         <div class="col-md-5">
 
             <div class="card shadow">
 
-                <div class="card-header bg-primary text-white text-center">
+                <div class="card-header bg-dark text-white text-center">
 
                     <h3>🔐 Iniciar Sesión</h3>
 
@@ -49,6 +51,9 @@
                                 type="text"
                                 name="username"
                                 class="form-control"
+                                autocomplete="off"
+                                autocapitalize="none"
+                                spellcheck="false"
                                 required>
 
                         </div>
@@ -57,11 +62,17 @@
 
                             <label class="form-label">Contraseña</label>
 
-                            <input
-                                type="password"
-                                name="password"
-                                class="form-control"
-                                required>
+                            <div class="input-group">
+                                <input
+                                    type="password"
+                                    name="password"
+                                    id="passwordLogin"
+                                    class="form-control"
+                                    required>
+                                <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('passwordLogin', this)">
+                                    👁️
+                                </button>
+                            </div>
 
                         </div>
 
@@ -75,7 +86,11 @@
 
                     <hr>
 
-                    <div class="d-grid">
+                    <div class="d-grid gap-2">
+
+                        <a href="/admin/auth/user/add/" class="btn btn-outline-dark">
+                            ➕ Crear nuevo usuario
+                        </a>
 
                         <a href="/admin/" class="btn btn-secondary">
                             ⚙️ Acceder al Panel de Administración
@@ -92,6 +107,16 @@
     </div>
 
 </div>
+
+<!-- Utilidades del login -->
+<script>
+function togglePassword(inputId, button) {
+    const input = document.getElementById(inputId);
+    const isPassword = input.type === 'password';
+    input.type = isPassword ? 'text' : 'password';
+    button.textContent = isPassword ? '🙈' : '👁️';
+}
+</script>
 
 </body>
 
